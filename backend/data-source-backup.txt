@@ -1,0 +1,61 @@
+import { FarmerProfile } from
+  '../crop-listings/entities/farmer-profile.entity.js';
+
+import { CropListing } from
+  '../crop-listings/entities/crop-listing.entity.js';
+
+import { CreateCropListings1798400000000 } from
+  './migrations/1798400000000-CreateCropListings.js';
+import 'reflect-metadata';
+import { loadEnvFile } from 'node:process';
+import { DataSource } from 'typeorm';
+import { User } from '../users/entities/user.entity.js';
+import { CreateUsers1798190000000 } from './migrations/1798190000000-CreateUsers.js';
+import { AddSessionsAndAudit1798200000000, } from './migrations/1798200000000-AddSessionsAndAudit.js';
+import {
+  CropCategory,
+} from '../crop-categories/entities/crop-category.entity.js';
+
+import {
+  CreateCropCategories1798300000000,
+} from './migrations/1798300000000-CreateCropCategories.js';
+// The TypeORM CLI runs outside NestJS. Read the same backend/.env settings.
+loadEnvFile('.env');
+
+function required(key: string): string {
+  const value = process.env[key];
+  if (!value?.trim()) throw new Error('Missing environment variable ' + key);
+  return value;
+}
+
+const port = Number(required('DB_PORT'));
+if (!Number.isInteger(port) || port < 1 || port > 65535) {
+  throw new Error('DB_PORT must be a valid port number');
+}
+
+export default new DataSource({
+  type: 'postgres',
+  host: required('DB_HOST'),
+  port,
+  username: required('DB_USERNAME'),
+  password: required('DB_PASSWORD'),
+  database: required('DB_NAME'),
+  schema: 'public',
+ entities: [
+  User,
+  CropCategory,
+  FarmerProfile,
+  CropListing,
+],
+  migrations: [
+  CreateUsers1798190000000,
+  AddSessionsAndAudit1798200000000,
+  CreateCropCategories1798300000000,
+  CreateCropListings1798400000000,
+],
+  migrationsTableName: 'migrations',
+  migrationsTransactionMode: 'all',
+  synchronize: false,
+  installExtensions: false,
+  uuidExtension: 'pgcrypto',
+});

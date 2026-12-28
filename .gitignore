@@ -1,0 +1,12 @@
+node_modules/
+dist/
+.env
+.env.*
+*.log
+*.dump
+*.zip
+*.pem
+*.key
+.npmrc
+coverage/
+.vscode/

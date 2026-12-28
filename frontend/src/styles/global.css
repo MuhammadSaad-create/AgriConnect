@@ -1,0 +1,1318 @@
+/* ==========================================
+   AGRICONNECT GLOBAL DESIGN SYSTEM
+   ========================================== */
+
+/* ==========================================
+   1. GLOBAL COLOR VARIABLES
+   ========================================== */
+
+:root {
+  /* Primary colors */
+
+  --ac-primary: #17683d;
+  --ac-primary-dark: #10542f;
+  --ac-primary-light: #e8f6ec;
+  --ac-primary-hover: #125b34;
+
+  /* Sidebar colors */
+
+  --ac-sidebar: #103d2c;
+  --ac-sidebar-hover: #1b513b;
+  --ac-sidebar-text: #d3e5da;
+
+  /* Accent colors */
+
+  --ac-accent: #d5f58d;
+  --ac-accent-dark: #aedb55;
+
+  /* Background colors */
+
+  --ac-background: #f5f8f5;
+  --ac-surface: #ffffff;
+  --ac-surface-light: #f8fbf8;
+
+  /* Text colors */
+
+  --ac-text: #183c2b;
+  --ac-heading: #143b28;
+  --ac-muted: #718078;
+  --ac-secondary-text: #527460;
+
+  /* Border colors */
+
+  --ac-border: #e0e9e2;
+  --ac-border-light: #edf2ee;
+  --ac-border-focus: #19864c;
+
+  /* Status colors */
+
+  --ac-success: #15803d;
+  --ac-success-light: #e7f7ec;
+
+  --ac-danger: #dc2626;
+  --ac-danger-light: #fef2f2;
+
+  --ac-warning: #b45309;
+  --ac-warning-light: #fff7e6;
+
+  --ac-info: #2563eb;
+  --ac-info-light: #eff6ff;
+
+  /* Typography */
+
+  --ac-font-body: 'Inter', sans-serif;
+  --ac-font-heading: 'Poppins', sans-serif;
+
+  /* Border radius */
+
+  --ac-radius-sm: 8px;
+  --ac-radius-md: 12px;
+  --ac-radius-lg: 18px;
+  --ac-radius-xl: 24px;
+
+  /* Shadows */
+
+  --ac-shadow-sm:
+    0 3px 10px rgba(16, 61, 44, 0.04);
+
+  --ac-shadow-md:
+    0 8px 25px rgba(16, 61, 44, 0.07);
+
+  --ac-shadow-lg:
+    0 16px 45px rgba(16, 61, 44, 0.12);
+
+  /* Transitions */
+
+  --ac-transition: 0.2s ease;
+}
+
+/* ==========================================
+   2. GLOBAL RESET
+   ========================================== */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  min-height: 100%;
+  scroll-behavior: smooth;
+}
+
+body {
+  min-height: 100vh;
+  margin: 0;
+  padding: 0;
+
+  font-family: var(--ac-font-body);
+
+  background: var(--ac-background);
+  color: var(--ac-text);
+
+  font-size: 14px;
+  line-height: 1.6;
+
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+#root {
+  min-height: 100vh;
+}
+
+button,
+input,
+textarea,
+select {
+  font-family: inherit;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+button {
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: not-allowed;
+}
+
+::selection {
+  background: var(--ac-accent);
+  color: var(--ac-heading);
+}
+
+/* ==========================================
+   3. GLOBAL TYPOGRAPHY
+   ========================================== */
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--ac-font-heading);
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.ac-heading {
+  font-family: var(--ac-font-heading);
+  font-weight: 600;
+  color: var(--ac-heading);
+  letter-spacing: -0.6px;
+}
+
+.ac-text-muted {
+  color: var(--ac-muted);
+}
+
+.ac-text-primary {
+  color: var(--ac-primary);
+}
+
+.ac-text-success {
+  color: var(--ac-success);
+}
+
+.ac-text-danger {
+  color: var(--ac-danger);
+}
+
+.ac-text-warning {
+  color: var(--ac-warning);
+}
+
+.ac-text-small {
+  font-size: 12px;
+}
+
+.ac-text-medium {
+  font-size: 14px;
+}
+
+.ac-text-bold {
+  font-weight: 600;
+}
+
+/* ==========================================
+   4. CUSTOM SCROLLBAR
+   ========================================== */
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #b6cdbd transparent;
+}
+
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #b6cdbd;
+  border-radius: 20px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #82aa91;
+}
+
+/* ==========================================
+   5. DASHBOARD PAGE CONTAINER
+   ========================================== */
+
+.ac-page {
+  width: 100%;
+  min-width: 0;
+  animation: acFadeIn 0.3s ease;
+}
+
+.ac-page-section {
+  margin-bottom: 28px;
+}
+
+.ac-section-title {
+  font-family: var(--ac-font-heading);
+  font-size: 19px;
+
+  color: var(--ac-heading);
+
+  font-weight: 600;
+  letter-spacing: -0.5px;
+
+  margin-bottom: 8px;
+}
+
+.ac-section-description {
+  color: var(--ac-muted);
+  font-size: 14px;
+  margin-bottom: 20px;
+}
+
+/* ==========================================
+   6. DASHBOARD CARDS
+   ========================================== */
+
+.ac-card {
+  background: var(--ac-surface);
+
+  border: 1px solid var(--ac-border);
+  border-radius: var(--ac-radius-lg);
+
+  box-shadow: var(--ac-shadow-sm);
+
+  min-width: 0;
+
+  transition:
+    transform var(--ac-transition),
+    box-shadow var(--ac-transition),
+    border-color var(--ac-transition);
+}
+
+.ac-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  flex-wrap: wrap;
+  gap: 15px;
+
+  padding: 21px 24px;
+
+  border-bottom: 1px solid var(--ac-border-light);
+}
+
+.ac-card-header h3 {
+  color: var(--ac-heading);
+  font-size: 17px;
+  font-weight: 600;
+  margin: 0;
+}
+
+.ac-card-header p {
+  font-size: 13px;
+  color: var(--ac-muted);
+  margin: 5px 0 0;
+}
+
+.ac-card-body {
+  padding: 24px;
+}
+
+.ac-card-footer {
+  padding: 18px 24px;
+  border-top: 1px solid var(--ac-border-light);
+}
+
+.ac-card-hover:hover {
+  transform: translateY(-4px);
+
+  border-color: #c9dfcf;
+
+  box-shadow: var(--ac-shadow-md);
+}
+
+/* Statistics cards from File 116 */
+
+.ac-stat-card {
+  transition: transform var(--ac-transition);
+}
+
+.ac-stat-card:hover {
+  transform: translateY(-4px);
+}
+
+/* ==========================================
+   7. RESPONSIVE GRID SYSTEM
+   ========================================== */
+
+.ac-grid {
+  display: grid;
+  gap: 20px;
+  min-width: 0;
+}
+
+.ac-grid > * {
+  min-width: 0;
+}
+
+.ac-grid-2 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.ac-grid-3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.ac-grid-4 {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.ac-grid-auto {
+  grid-template-columns:
+    repeat(auto-fit, minmax(min(250px, 100%), 1fr));
+}
+
+/* ==========================================
+   8. COMMON BUTTON STYLES
+   ========================================== */
+
+.ac-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: 9px;
+
+  min-height: 43px;
+  padding: 11px 19px;
+
+  border: 1px solid transparent;
+  border-radius: var(--ac-radius-md);
+
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.4;
+
+  text-decoration: none;
+
+  cursor: pointer;
+
+  transition:
+    background var(--ac-transition),
+    color var(--ac-transition),
+    border-color var(--ac-transition),
+    transform var(--ac-transition),
+    box-shadow var(--ac-transition);
+}
+
+.ac-btn svg {
+  flex-shrink: 0;
+}
+
+.ac-btn:active:not(:disabled) {
+  transform: scale(0.98);
+}
+
+.ac-btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.ac-btn-primary {
+  background: var(--ac-primary);
+  color: white;
+}
+
+.ac-btn-primary:hover:not(:disabled) {
+  background: var(--ac-primary-dark);
+  color: white;
+
+  transform: translateY(-2px);
+
+  box-shadow:
+    0 6px 16px rgba(23, 104, 61, 0.18);
+}
+
+.ac-btn-secondary {
+  background: white;
+  color: var(--ac-primary);
+  border-color: #cfe2d4;
+}
+
+.ac-btn-secondary:hover:not(:disabled) {
+  background: var(--ac-primary-light);
+  color: var(--ac-primary-dark);
+}
+
+.ac-btn-danger {
+  background: var(--ac-danger);
+  color: white;
+}
+
+.ac-btn-danger:hover:not(:disabled) {
+  background: #b91c1c;
+  color: white;
+}
+
+.ac-btn-danger-outline {
+  background: white;
+  border-color: #fecaca;
+  color: var(--ac-danger);
+}
+
+.ac-btn-danger-outline:hover:not(:disabled) {
+  background: var(--ac-danger-light);
+  color: #b91c1c;
+}
+
+.ac-btn-warning {
+  background: var(--ac-warning-light);
+  color: var(--ac-warning);
+  border-color: #fde3aa;
+}
+
+.ac-btn-warning:hover:not(:disabled) {
+  background: #ffedc5;
+  color: #92400e;
+}
+
+.ac-btn-light {
+  background: #f1f5f2;
+  color: #315b42;
+}
+
+.ac-btn-light:hover:not(:disabled) {
+  background: #e2ede5;
+  color: var(--ac-heading);
+}
+
+.ac-btn-sm {
+  min-height: 35px;
+  padding: 8px 13px;
+  font-size: 12px;
+  border-radius: 9px;
+}
+
+.ac-btn-lg {
+  min-height: 52px;
+  padding: 14px 24px;
+  font-size: 15px;
+}
+
+.ac-btn-full {
+  width: 100%;
+}
+
+/* ==========================================
+   9. ICON BUTTONS
+   ========================================== */
+
+.ac-icon-btn {
+  width: 36px;
+  min-width: 36px;
+  height: 36px;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  border: 1px solid var(--ac-border);
+  background: white;
+  color: var(--ac-secondary-text);
+
+  border-radius: 10px;
+
+  cursor: pointer;
+
+  transition:
+    background var(--ac-transition),
+    color var(--ac-transition);
+}
+
+.ac-icon-btn:hover:not(:disabled) {
+  background: var(--ac-primary-light);
+  color: var(--ac-primary);
+}
+
+.ac-icon-btn-danger {
+  color: var(--ac-danger);
+  border-color: #fecaca;
+}
+
+.ac-icon-btn-danger:hover:not(:disabled) {
+  background: var(--ac-danger-light);
+  color: #b91c1c;
+}
+
+.ac-icon-btn:disabled {
+  opacity: 0.5;
+}
+
+/* ==========================================
+   10. FORM STYLING
+   ========================================== */
+
+.ac-form-group {
+  margin-bottom: 20px;
+}
+
+.ac-label {
+  display: block;
+
+  color: var(--ac-text);
+
+  font-size: 13px;
+  font-weight: 600;
+
+  margin-bottom: 8px;
+}
+
+.ac-required {
+  color: var(--ac-danger);
+}
+
+.ac-optional {
+  color: var(--ac-muted);
+  font-size: 12px;
+  font-weight: 400;
+}
+
+.ac-input,
+.ac-select,
+.ac-textarea {
+  width: 100%;
+
+  border: 1.5px solid #dce5df;
+  border-radius: 11px;
+
+  background: #fbfdfb;
+  color: var(--ac-text);
+
+  padding: 12px 15px;
+
+  font-family: var(--ac-font-body);
+  font-size: 14px;
+
+  outline: none;
+
+  transition:
+    border-color var(--ac-transition),
+    box-shadow var(--ac-transition),
+    background var(--ac-transition);
+}
+
+.ac-input,
+.ac-select {
+  min-height: 47px;
+}
+
+.ac-textarea {
+  min-height: 115px;
+  resize: vertical;
+}
+
+.ac-input::placeholder,
+.ac-textarea::placeholder {
+  color: #94a49a;
+}
+
+.ac-input:focus,
+.ac-select:focus,
+.ac-textarea:focus,
+.ac-layout-content .form-control:focus,
+.ac-layout-content .form-select:focus {
+  background: white;
+  border-color: var(--ac-border-focus);
+
+  box-shadow:
+    0 0 0 4px rgba(25, 134, 76, 0.10);
+}
+
+.ac-input:disabled,
+.ac-select:disabled,
+.ac-textarea:disabled {
+  background: #eef3ef;
+  color: #84938a;
+  cursor: not-allowed;
+}
+
+.ac-input-error {
+  border-color: var(--ac-danger);
+}
+
+.ac-input-error:focus {
+  border-color: var(--ac-danger);
+
+  box-shadow:
+    0 0 0 4px rgba(220, 38, 38, 0.08);
+}
+
+.ac-field-error {
+  color: var(--ac-danger);
+  font-size: 12px;
+  margin-top: 7px;
+}
+
+.ac-field-hint {
+  color: var(--ac-muted);
+  font-size: 12px;
+  margin-top: 7px;
+}
+
+/* ==========================================
+   11. RESPONSIVE DATA TABLES
+   ========================================== */
+
+.ac-table-wrapper {
+  width: 100%;
+  overflow-x: auto;
+
+  border: 1px solid var(--ac-border);
+  border-radius: 15px;
+
+  background: white;
+
+  -webkit-overflow-scrolling: touch;
+}
+
+.ac-table {
+  width: 100%;
+
+  border-collapse: collapse;
+
+  margin: 0;
+
+  background: white;
+
+  font-size: 14px;
+}
+
+.ac-table thead {
+  background: #f3f8f4;
+}
+
+.ac-table th {
+  color: #527460;
+
+  font-size: 12px;
+  font-weight: 600;
+  text-align: left;
+
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+
+  padding: 16px 19px;
+
+  border-bottom: 1px solid var(--ac-border);
+
+  white-space: nowrap;
+}
+
+.ac-table td {
+  color: #294638;
+
+  padding: 17px 19px;
+
+  border-bottom: 1px solid var(--ac-border-light);
+
+  vertical-align: middle;
+}
+
+.ac-table tbody tr {
+  transition: background var(--ac-transition);
+}
+
+.ac-table tbody tr:hover {
+  background: #f7fbf8;
+}
+
+.ac-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.ac-table-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  white-space: nowrap;
+}
+
+.ac-table-primary-text {
+  color: var(--ac-text);
+  font-weight: 600;
+}
+
+.ac-table-secondary-text {
+  color: var(--ac-muted);
+  font-size: 12px;
+  margin-top: 4px;
+}
+
+/* ==========================================
+   12. SEARCH AND FILTER TOOLBAR
+   ========================================== */
+
+.ac-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  flex-wrap: wrap;
+  gap: 15px;
+
+  margin-bottom: 22px;
+}
+
+.ac-toolbar-left,
+.ac-toolbar-right {
+  display: flex;
+  align-items: center;
+
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.ac-filter-select {
+  min-width: 150px;
+
+  border: 1px solid #dce6de;
+  border-radius: 11px;
+
+  background: white;
+  color: var(--ac-text);
+
+  min-height: 45px;
+
+  padding: 10px 14px;
+
+  font-size: 13px;
+
+  outline: none;
+}
+
+.ac-filter-select:focus {
+  border-color: var(--ac-border-focus);
+
+  box-shadow:
+    0 0 0 4px rgba(25, 134, 76, 0.10);
+}
+
+/* ==========================================
+   13. USER AVATARS
+   ========================================== */
+
+.ac-avatar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 42px;
+  min-width: 42px;
+  height: 42px;
+
+  border-radius: 50%;
+
+  background: var(--ac-primary-light);
+  color: var(--ac-primary);
+
+  font-size: 14px;
+  font-weight: 700;
+
+  overflow: hidden;
+}
+
+.ac-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.ac-avatar-sm {
+  width: 33px;
+  min-width: 33px;
+  height: 33px;
+  font-size: 12px;
+}
+
+.ac-avatar-lg {
+  width: 72px;
+  min-width: 72px;
+  height: 72px;
+  font-size: 23px;
+}
+
+.ac-user-cell {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+/* ==========================================
+   14. INFORMATION BANNERS
+   ========================================== */
+
+.ac-alert {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+
+  padding: 17px 19px;
+
+  border-radius: 13px;
+
+  font-size: 13px;
+  line-height: 1.7;
+
+  margin-bottom: 20px;
+}
+
+.ac-alert svg {
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.ac-alert-success {
+  background: var(--ac-success-light);
+  border: 1px solid #c8e9d1;
+  color: #166534;
+}
+
+.ac-alert-warning {
+  background: var(--ac-warning-light);
+  border: 1px solid #fde4ac;
+  color: #92400e;
+}
+
+.ac-alert-danger {
+  background: var(--ac-danger-light);
+  border: 1px solid #fecaca;
+  color: #b91c1c;
+}
+
+.ac-alert-info {
+  background: var(--ac-info-light);
+  border: 1px solid #dbeafe;
+  color: #1d4ed8;
+}
+
+/* ==========================================
+   15. CHART CONTAINERS
+   ========================================== */
+
+.ac-chart-container {
+  width: 100%;
+  min-width: 0;
+  height: 320px;
+  position: relative;
+}
+
+.ac-chart-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 12px;
+  flex-wrap: wrap;
+
+  margin-bottom: 22px;
+}
+
+.ac-chart-title {
+  font-family: var(--ac-font-heading);
+  font-size: 17px;
+  font-weight: 600;
+  color: var(--ac-heading);
+  margin: 0;
+}
+
+.ac-chart-subtitle {
+  color: var(--ac-muted);
+  font-size: 12px;
+  margin-top: 6px;
+}
+
+/* ==========================================
+   16. AGRICULTURAL PRODUCT CARDS
+   ========================================== */
+
+.ac-product-card {
+  background: white;
+
+  border: 1px solid var(--ac-border);
+  border-radius: var(--ac-radius-lg);
+
+  overflow: hidden;
+
+  transition:
+    box-shadow var(--ac-transition),
+    transform var(--ac-transition);
+}
+
+.ac-product-card:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--ac-shadow-md);
+}
+
+.ac-product-image {
+  width: 100%;
+  height: 190px;
+
+  background: var(--ac-primary-light);
+
+  object-fit: cover;
+}
+
+.ac-product-body {
+  padding: 19px;
+}
+
+.ac-product-title {
+  font-family: var(--ac-font-heading);
+
+  color: var(--ac-heading);
+
+  font-size: 17px;
+  font-weight: 600;
+
+  margin-bottom: 8px;
+}
+
+.ac-product-price {
+  color: var(--ac-primary);
+
+  font-size: 21px;
+  font-weight: 700;
+}
+
+.ac-product-meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+
+  font-size: 13px;
+  color: var(--ac-muted);
+
+  margin-top: 10px;
+}
+
+/* ==========================================
+   17. LOADING SKELETONS
+   ========================================== */
+
+.ac-skeleton {
+  position: relative;
+  overflow: hidden;
+
+  background: #e8efea;
+  border-radius: 8px;
+
+  min-height: 16px;
+}
+
+.ac-skeleton::after {
+  content: '';
+
+  position: absolute;
+  inset: 0;
+
+  transform: translateX(-100%);
+
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.65),
+    transparent
+  );
+
+  animation: acSkeleton 1.5s infinite;
+}
+
+@keyframes acSkeleton {
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+/* ==========================================
+   18. DIVIDERS AND UTILITIES
+   ========================================== */
+
+.ac-divider {
+  height: 1px;
+  background: var(--ac-border-light);
+  margin: 22px 0;
+}
+
+.ac-link {
+  color: var(--ac-primary);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.ac-link:hover {
+  color: var(--ac-primary-dark);
+  text-decoration: underline;
+}
+
+.ac-truncate {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ac-wrap-text {
+  overflow-wrap: anywhere;
+  word-break: normal;
+}
+
+.ac-clickable {
+  cursor: pointer;
+}
+
+.ac-no-wrap {
+  white-space: nowrap;
+}
+
+/* ==========================================
+   19. ANIMATIONS
+   ========================================== */
+
+@keyframes acFadeIn {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes acSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes acSpin {
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.ac-fade-in {
+  animation: acFadeIn 0.3s ease;
+}
+
+.ac-slide-up {
+  animation: acSlideUp 0.35s ease;
+}
+
+.ac-spin {
+  animation: acSpin 0.8s linear infinite;
+}
+
+/* ==========================================
+   20. LAPTOP RESPONSIVENESS
+   ========================================== */
+
+@media (max-width: 1200px) {
+  .ac-grid-4 {
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
+  }
+
+  .ac-grid-3 {
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
+  }
+
+  .ac-card-body {
+    padding: 21px;
+  }
+}
+
+/* ==========================================
+   21. TABLET RESPONSIVENESS
+   ========================================== */
+
+@media (max-width: 991px) {
+  .ac-grid {
+    gap: 17px;
+  }
+
+  .ac-card-header {
+    padding: 18px 20px;
+  }
+
+  .ac-card-body {
+    padding: 20px;
+  }
+
+  .ac-card-footer {
+    padding: 16px 20px;
+  }
+
+  .ac-table th,
+  .ac-table td {
+    padding: 15px 16px;
+  }
+
+  .ac-chart-container {
+    height: 280px;
+  }
+}
+
+/* ==========================================
+   22. MOBILE RESPONSIVENESS
+   ========================================== */
+
+@media (max-width: 650px) {
+  .ac-grid-2,
+  .ac-grid-3,
+  .ac-grid-4 {
+    grid-template-columns: 1fr;
+  }
+
+  .ac-grid {
+    gap: 15px;
+  }
+
+  .ac-card {
+    border-radius: 15px;
+  }
+
+  .ac-card-header {
+    padding: 17px;
+  }
+
+  .ac-card-header h3 {
+    font-size: 16px;
+  }
+
+  .ac-card-body {
+    padding: 17px;
+  }
+
+  .ac-card-footer {
+    padding: 15px 17px;
+  }
+
+  .ac-section-title {
+    font-size: 17px;
+  }
+
+  .ac-toolbar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .ac-toolbar-left,
+  .ac-toolbar-right {
+    width: 100%;
+  }
+
+  .ac-filter-select {
+    width: 100%;
+  }
+
+  .ac-input,
+  .ac-select,
+  .ac-textarea {
+    font-size: 16px;
+  }
+
+  .ac-table {
+    font-size: 13px;
+  }
+
+  .ac-table th,
+  .ac-table td {
+    padding: 13px 14px;
+  }
+
+  .ac-btn {
+    font-size: 13px;
+  }
+
+  .ac-chart-container {
+    height: 250px;
+  }
+
+  .ac-product-image {
+    height: 175px;
+  }
+
+  .ac-page-section {
+    margin-bottom: 22px;
+  }
+}
+
+/* ==========================================
+   23. ACCESSIBILITY
+   ========================================== */
+
+.ac-btn:focus-visible,
+.ac-icon-btn:focus-visible,
+.ac-link:focus-visible,
+.ac-filter-select:focus-visible {
+  outline: 3px solid #65b780;
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ==========================================
+   24. PRINT STYLING
+   ========================================== */
+
+@media print {
+  body {
+    background: white;
+    color: black;
+  }
+
+  .ac-layout-sidebar,
+  .ac-layout-header,
+  .ac-layout-footer,
+  .ac-header-actions,
+  .ac-toolbar,
+  .ac-no-print {
+    display: none !important;
+  }
+
+  .ac-layout-main {
+    margin-left: 0 !important;
+  }
+
+  .ac-layout-content {
+    padding: 0 !important;
+  }
+
+  .ac-card {
+    box-shadow: none;
+    border: 1px solid #dddddd;
+  }
+
+  .ac-table-wrapper {
+    overflow: visible;
+  }
+
+  .ac-table tr {
+    break-inside: avoid;
+  }
+}
