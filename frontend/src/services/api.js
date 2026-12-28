@@ -5,7 +5,7 @@ const TOKEN_KEY = 'agriconnect_access_token';
 
 // Create a centralized API client
 const api = axios.create({
-  baseURL: '/api',
+  baseURL: import.meta.env.VITE_API_URL || '/api',
   timeout: 15000,
 
   headers: {
